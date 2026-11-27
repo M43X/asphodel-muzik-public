@@ -1,0 +1,34 @@
+/*
+ * ASPHODEL - asphodel-muzik-micup
+ * Official ASPHODEL project. All rights reserved.
+ * Designed By STA
+ */
+
+const ui = require('../../structures/ui');
+
+module.exports = {
+    config: {
+        name: 'resume',
+        aliases: ['re', 'devamet', 'devam-et', 'devam'],
+        description: 'Duraklatılmış parçayı devam ettirir.',
+        kategori: 'muzik'
+    },
+    run: async (client, message) => {
+        const msg = await message.channel.send({ embeds: [ui.statusEmbed({ type: 'info', title: 'İşleniyor', description: 'Oynatma devam ettiriliyor…' })] }).catch(() => null);
+        const queue = client.player.nodes.get(message.guild.id);
+        if (!queue || !queue.currentTrack) {
+            return msg?.edit({ content: ' ', embeds: [ui.statusEmbed({ type: 'warning', title: 'Çalan parça yok', description: 'Şu anda devam ettirilecek bir parça yok.' })] }).catch(() => {});
+        }
+        const { channel } = message.member.voice || {};
+        if (!channel || channel.id !== message.guild.members.me.voice.channelId) {
+            return msg?.edit({ content: ' ', embeds: [ui.statusEmbed({ type: 'warning', title: 'Aynı kanalda olmalısın', description: 'Bu komutu kullanmak için benimle aynı ses kanalında olmalısın.' })] }).catch(() => {});
+        }
+
+        if (!queue.node.isPaused()) {
+            return msg?.edit({ content: ' ', embeds: [ui.statusEmbed({ type: 'info', title: 'Zaten çalıyor', description: `**${ui.trackTitle(queue.currentTrack)}** zaten oynatılıyor.` })] }).catch(() => {});
+        }
+
+        queue.node.setPaused(false);
+        return msg?.edit({ content: ' ', embeds: [ui.statusEmbed({ type: 'success', title: 'Devam ediyor', description: `▶️ **${ui.trackTitle(queue.currentTrack)}** devam ettiriliyor.` })] }).catch(() => {});
+    }
+};

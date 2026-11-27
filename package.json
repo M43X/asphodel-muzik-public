@@ -1,0 +1,23 @@
+{
+  "name": "asphodel-muzik-micup",
+  "version": "1.0.0",
+  "description": "ASPHODEL Müzik botunun Micup (LiveKit ses) uyarlaması",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "selftest": "node scripts/selftest.js"
+  },
+  "author": "ASPHODEL - Designed By STA",
+  "license": "MIT",
+  "homepage": "https://github.com/M43X/asphodel-muzik-public#readme",
+  "repository": { "type": "git", "url": "https://github.com/M43X/asphodel-muzik-public.git" },
+  "dependencies": {
+    "@livekit/rtc-node": "^1.2.3",
+    "chalk": "^4.1.2",
+    "delay": "^5.0.0",
+    "discord.js": "^14.25.1",
+    "dotenv": "^16.4.5",
+    "figlet": "^1.8.0",
+    "lyrics-finder": "^21.7.0"
+  }
+}
